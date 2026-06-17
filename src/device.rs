@@ -282,7 +282,8 @@ impl<T: AsFd> Device<T> {
             ffi::gbm_bo_import(
                 *self.ffi,
                 ffi::GBM_BO_IMPORT_WL_BUFFER,
-                buffer.id().as_ptr() as *mut _,
+                // TODO unwrap?
+                buffer.id().as_ptr().unwrap().as_ptr() as *mut _,
                 usage.bits(),
             )
         };
